@@ -22,7 +22,7 @@ Deterministic by construction: the bot is a pure function of the batches the har
 
 > Status: dev gate NOT yet passed — see numbers below. Updated in the same commit as any parameter change.
 
-- Shipped defaults (ride + strict dip + probes, momentum off): net **−0.045752 SOL**, 126 fills, 57 coins, 63 trips, 13 wins, edge/trip −0.000726 SOL, max DD 0.84%, net at 2x fees −0.095040 SOL. Two backtest runs byte-identical. Guardrails met on dev (57 ≥ 20 coins, DD 0.84% ≤ 50%).
+- Shipped defaults (ride + strict dip + probes, momentum off): net **−0.045752 SOL** on the local engine (126 fills, 57 coins, 63 trips, 13 wins, edge/trip −0.000726 SOL, max DD 0.84%, net at 2x fees −0.095040 SOL; two backtest runs byte-identical). Official `grade-local --driver process` on the committed code (commit `72691c1`): net **−0.048367 SOL** (return −0.48%, 90% interval −0.200…+0.089 SOL), 126 fills, 57 coins, 63 round trips, win rate 19.0%, max DD 0.87%, fees 0.0513 curve + 0.0137 tx SOL, net at 2x fees −0.112286 SOL, 40 rejected, 4 failed; guardrails met; L1 regrade reproduced byte for byte; `action_log_sha256 1ed7c7af…`, `result_sha256 675fe5a6…`; eligible: ranked yes, prize no (below hold cash). The small gap vs the local engine (−0.0026 SOL) is the grader's own failed-tx draw.
 - Best compliant config without probes (ride-only, best sweep cell): net **−0.032 SOL**, 72 fills, 36 coins, 36 trips, 12 wins, max DD 0.77%, net at 2x fees −0.069 SOL.
 - Best overall cell (dip-strict, 6 coins — fails the 20-coin guardrail): net **−0.003 SOL**.
 - Kit pilots on the same window, for comparison: momentum −9.387 SOL (410 fills, 48 coins, 80 trips, 5 wins, DD 95.0%), reversion −4.016 SOL, sniper −0.490 SOL.
